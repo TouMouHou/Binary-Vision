@@ -1,6 +1,6 @@
 import numpy as np
 import random
-from DFS import DFS
+from DFS import IterativeDFS
 
 def find_white_regions(image, ACTION):
     rows, cols = image.shape
@@ -10,7 +10,7 @@ def find_white_regions(image, ACTION):
     for i in range(rows):
         for j in range(cols):
             if image[i, j] == 255 and not visited[i, j]:  
-                region = DFS(image, i, j, visited, ACTION)
+                region = IterativeDFS(image, i, j, visited, ACTION)
                 all_regions.append(region)
     return all_regions
 

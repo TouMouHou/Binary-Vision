@@ -1,4 +1,4 @@
-def DFS(image, start_r, start_c, visited, ACTION):
+def IterativeDFS(image, start_r, start_c, visited, ACTION):
     rows, cols = image.shape
     Open = [(start_r, start_c)] 
     Closed = []
@@ -13,3 +13,5 @@ def DFS(image, start_r, start_c, visited, ACTION):
                 visited[new_r, new_c] = True
                 Open.append((new_r, new_c))
     return Closed
+
+# recursive DFS implementation
