@@ -90,7 +90,7 @@ Binary-Vision/
 ├── UIalgo.py              # Tkinter interface, rendering, and benchmarks
 ├── Helper.py              # DFS region extraction and label matrix conversion
 ├── DFS.py                 # Iterative and recursive DFS implementations
-├── union_find_slop.py     # Union-Find connected-component implementation
+├── union_find.py          # Union-Find connected-component implementation
 ├── assets/                # Sample images and project artwork
 └── README.md
 ```

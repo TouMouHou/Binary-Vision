@@ -1,3 +1,5 @@
+import sys
+
 def IterativeDFS(image, start_r, start_c, visited, ACTION):
     rows, cols = image.shape
     Open = [(start_r, start_c)] 
@@ -15,7 +17,17 @@ def IterativeDFS(image, start_r, start_c, visited, ACTION):
     return Closed
 
 def RecursiveDFS(image, start_r, start_c, visited, ACTION):
-    region = []   
+    rows, cols = image.shape
+    if not (0 <= start_r < rows and 0 <= start_c < cols):
+        return []
+    if visited[start_r, start_c] or image[start_r, start_c] != 255:
+        return []
+
+    needed_limit = rows * cols + 100
+    if sys.getrecursionlimit() < needed_limit:
+        sys.setrecursionlimit(needed_limit)
+
+    region = []
     _RecursiveVisit(image, start_r, start_c, visited, ACTION, region)
     return region
 
